@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101510"><meta name="description" content="Atur posisi lagu playlist Spotify secara otomatis.">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css">
+  <title>Spotify Playlist Arranger</title>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark">♫</span><div><b>Playlist Arranger</b><small>Spotify • Position rules</small></div></div><button id="connectBtn" class="spotify">Hubungkan Spotify</button></header>
+<main>
+  <section class="hero"><p class="eyebrow">SMART PLAYLIST CONTROL</p><h1>Urutan lagu,<br><em>sesuai aturanmu.</em></h1><p class="sub">Kunci posisi lagu favorit. Susunan playlist bisa diperbarui kapan pun dengan satu sentuhan.</p></section>
+  <section id="setup" class="panel">
+    <h2>1. Pengaturan koneksi</h2>
+    <label for="clientId">Spotify Client ID</label>
+    <input id="clientId" placeholder="Tempel Client ID dari Spotify Developer Dashboard" autocomplete="off">
+    <label for="redirectUri">Redirect URI</label>
+    <input id="redirectUri" readonly>
+    <p class="hint">Daftarkan URL di atas sebagai Redirect URI pada aplikasi Spotify Developer milikmu. Client ID disimpan hanya di perangkat ini.</p>
+    <div class="actions"><button id="saveConfig" class="primary">Simpan Client ID</button><button id="logoutBtn" class="ghost">Putuskan akun</button></div>
+  </section>
+  <section id="workspace" class="panel hidden">
+    <div class="sectionhead"><div><h2>2. Pilih playlist</h2><p id="accountLabel" class="hint"></p></div><button id="refreshBtn" class="ghost">↻ Muat ulang</button></div>
+    <select id="playlistSelect"><option value="">Pilih playlist Spotify…</option></select>
+    <div class="playlist-meta" id="playlistMeta"></div>
+    <div class="rulehead"><div><h2>3. Aturan posisi lagu</h2><p class="hint">Pilih lagu lalu tentukan nomor urut yang harus ditempatinya.</p></div><button id="addRuleBtn" class="ghost">＋ Aturan</button></div>
+    <div id="rules" class="rules"></div>
+    <div class="actions"><button id="previewBtn" class="secondary">Lihat preview</button><button id="applyBtn" class="primary">✦ Terapkan susunan</button></div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+  <section id="previewPanel" class="panel hidden"><div class="sectionhead"><h2>Preview susunan baru</h2><button id="closePreview" class="ghost">Tutup</button></div><ol id="previewList" class="preview"></ol></section>
+  <footer>Arranger bekerja setelah kamu menekan Terapkan. Tidak ada perubahan playlist tanpa persetujuanmu.</footer>
+</main>
+<script src="./app.js"></script>
+</body></html>
